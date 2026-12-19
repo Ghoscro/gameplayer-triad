@@ -4,6 +4,14 @@ type: software
 title: "The Gameplayer Triad: Long-Term Memory Gameplay via Strong Planners, Evidentiary Memory, and High-Framerate Small Models"
 version: "1.0.0"
 date-released: "2026-12-20"
+doi: "10.5281/zenodo.25432074"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25432074"
+    description: "Zenodo Concept DOI (resolves to latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25432075"
+    description: "Zenodo Version DOI for release v1.0.0"
 repository-code: "https://github.com/Ghoscro/gameplayer-triad"
 url: "https://ghoscro.github.io/gameplayer-triad/"
 authors:

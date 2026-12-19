@@ -1,5 +1,6 @@
 # The Gameplayer Triad · 长程游戏智能体三元架构
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25432074.svg)](https://doi.org/10.5281/zenodo.25432074)
 [![CI](https://github.com/Ghoscro/gameplayer-triad/actions/workflows/ci.yml/badge.svg)](https://github.com/Ghoscro/gameplayer-triad/actions/workflows/ci.yml)
 [![Interactive Reader](https://img.shields.io/badge/Interactive%20Reader-GitHub%20Pages-0f766e)](https://ghoscro.github.io/gameplayer-triad/)
 [![Empirical Telemetry](https://img.shields.io/badge/Campaign-26%2C597%20Steps%20%C2%B7%2080%20Paired%20Ablations-0f4c81)](experiments/results/v1.0.0/EMPIRICAL_REPORT.md)
@@ -83,6 +84,7 @@ python examples/run_all_demos.py
   month        = dec,
   publisher    = {Zenodo},
   version      = {v1.0.0},
-  url          = {https://github.com/Ghoscro/gameplayer-triad}
+  doi          = {10.5281/zenodo.25432074},
+  url          = {https://doi.org/10.5281/zenodo.25432074}
 }
 ```
