@@ -1,0 +1,133 @@
+{
+  "schema": "gameplayer-triad-conformance/1.0",
+  "normal_vectors": [
+    {
+      "id": "CV-01",
+      "title": "Verified forward translation admits episodic memory record",
+      "delta_kind": "translation",
+      "delivered": true,
+      "foreground": true,
+      "luminance_before": 0.96,
+      "luminance_after": 0.96,
+      "pos_before": [0.0, 64.0, 0.0],
+      "pos_after": [3.957, 64.0, 0.0],
+      "events_after": [],
+      "expected_state": "verified_committed",
+      "expected_committed": true
+    },
+    {
+      "id": "CV-02",
+      "title": "Torch placement raising central luminance from 82.08% to 96.98% commits illumination record",
+      "delta_kind": "illumination_restore",
+      "delivered": true,
+      "foreground": true,
+      "luminance_before": 0.8208,
+      "luminance_after": 0.9698,
+      "pos_before": [-120.0, 48.0, 88.0],
+      "pos_after": [-120.0, 48.0, 88.0],
+      "events_after": ["node_placed"],
+      "expected_state": "verified_committed",
+      "expected_committed": true
+    },
+    {
+      "id": "CV-03",
+      "title": "Airborne jump-slash with verified entity damage event commits combat transition",
+      "delta_kind": "entity_hit",
+      "delivered": true,
+      "foreground": true,
+      "luminance_before": 0.92,
+      "luminance_after": 0.92,
+      "pos_before": [0.0, 66.2, 0.0],
+      "pos_after": [0.4, 67.1, 0.2],
+      "events_after": ["entity_damaged", "boss_defeated"],
+      "expected_state": "verified_committed",
+      "expected_committed": true
+    },
+    {
+      "id": "CV-04",
+      "title": "Delayed 3-tick barter settlement (gold deducted at t, pearls received at t+3) commits exactly once",
+      "scenario": "delayed_settlement_3tick",
+      "expected_initial_state": "pending_delayed_settlement",
+      "expected_final_state": "verified_committed",
+      "expected_committed_count": 1
+    },
+    {
+      "id": "CV-05",
+      "title": "Expired planner lease triggers safe fast-loop heartbeat instead of synchronous freeze",
+      "scenario": "async_lease_expiry_heartbeat",
+      "expected_directive": "hold_safe_heartbeat",
+      "expected_committed": false
+    }
+  ],
+  "adversarial_vectors": [
+    {
+      "id": "ADV-01",
+      "title": "Whiffed ground sword swing (delivered input without entity_damaged event) blocked from memory",
+      "delta_kind": "entity_hit",
+      "delivered": true,
+      "foreground": true,
+      "luminance_before": 0.91,
+      "luminance_after": 0.91,
+      "pos_before": [1.0, 65.0, 1.0],
+      "pos_after": [1.0, 65.0, 1.0],
+      "events_after": [],
+      "expected_state": "rejected_no_world_delta",
+      "expected_committed": false
+    },
+    {
+      "id": "ADV-02",
+      "title": "Unfocused window / undelivered OS key injection blocked before world inference",
+      "delta_kind": "translation",
+      "delivered": false,
+      "foreground": false,
+      "luminance_before": 0.95,
+      "luminance_after": 0.95,
+      "pos_before": [0.0, 64.0, 0.0],
+      "pos_after": [2.0, 64.0, 0.0],
+      "events_after": [],
+      "expected_state": "rejected_undelivered",
+      "expected_committed": false
+    },
+    {
+      "id": "ADV-03",
+      "title": "Dark Nether barter counter (luminance 82.08% < 85% gate) rejected until torch restores visibility",
+      "delta_kind": "inventory_gain",
+      "delivered": true,
+      "foreground": true,
+      "luminance_before": 0.8208,
+      "luminance_after": 0.8208,
+      "pos_before": [-120.0, 48.0, 88.0],
+      "pos_after": [-120.0, 48.0, 88.0],
+      "events_after": [],
+      "expected_state": "rejected_dark_frame",
+      "expected_committed": false
+    },
+    {
+      "id": "ADV-04",
+      "title": "Camera-only micro-step (0.075 blocks < 0.12 threshold) blocked from false progress memory",
+      "delta_kind": "translation",
+      "delivered": true,
+      "foreground": true,
+      "luminance_before": 0.94,
+      "luminance_after": 0.94,
+      "pos_before": [10.0, 64.0, 10.0],
+      "pos_after": [10.075, 64.0, 10.0],
+      "events_after": [],
+      "expected_state": "rejected_no_world_delta",
+      "expected_committed": false
+    },
+    {
+      "id": "ADV-05",
+      "title": "Save-reload rollback purges pre-reload barter yield and open tickets (anti-double-count)",
+      "scenario": "save_reload_rollback_purge",
+      "expected_active_records": 0,
+      "expected_pending_tickets": 0
+    },
+    {
+      "id": "ADV-06",
+      "title": "Precondition guard intercepts blind exploration when 7 wood already satisfies workbench recipe",
+      "scenario": "crafter_seed34_precondition_override",
+      "expected_directive": "precondition_action_override"
+    }
+  ]
+}

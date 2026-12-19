@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  conformance-and-reproducibility:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run protocol unit & adversarial conformance suite
+        run: python -m unittest discover -s tests -v
+      - name: Reproduce all empirical statistics & exact McNemar / binomial checks
+        run: python experiments/score_runs.py
+      - name: Verify zero-dependency CycloneDX SBOM
+        run: python scripts/generate_sbom.py --check
+      - name: Run zero-dependency end-to-end protocol demos
+        run: python examples/run_all_demos.py

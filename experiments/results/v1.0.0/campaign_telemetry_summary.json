@@ -1,0 +1,142 @@
+{
+  "schema": "gameplayer-triad-telemetry/1.1",
+  "campaign_mineclonia_survival": {
+    "engine": "Mineclonia 0.124.1",
+    "total_step_directories": 26597,
+    "executed_turns": 26580,
+    "explicit_unsent_turns": 10,
+    "logging_gap_turns": 7,
+    "logging_gap_indices": [1768, 3045, 4272, 5346, 8982, 11008, 25435],
+    "verified_frame_digests": 322264,
+    "engine_event_rows": 32412,
+    "free_the_end_event_row": 32408,
+    "first_exit_event_row": 32411,
+    "median_weak_model_roundtrip_ms": 653.05,
+    "total_weak_model_roundtrip_hours": 5.395,
+    "dimensions": {
+      "overworld": {"acted_turns": 8066, "binary_menus": 4547, "shared_opening": 1083, "sub_1deg_near_identical": 2},
+      "nether": {"acted_turns": 18000, "binary_menus": 10745, "shared_opening": 1617, "sub_1deg_near_identical": 204},
+      "the_end": {"acted_turns": 514, "binary_menus": 242, "shared_opening": 21, "sub_1deg_near_identical": 1}
+    },
+    "finale_milestones": {
+      "torch_illumination_step": 23063,
+      "central_luminance_before": 0.8208,
+      "central_luminance_after": 0.9698,
+      "pearl_drop_batches": [5, 5, 3],
+      "eyes_crafted_steps": [24293, 24295],
+      "end_crystals_cleared_steps": [26468, 26516],
+      "end_crystals_destroyed": 10,
+      "dragon_breath_escape_steps": [26530, 26533],
+      "dragon_breath_damage_hp": 11,
+      "final_melee_attempts": 16,
+      "contact_interrupted_approaches": 10,
+      "ground_sword_misses": 3,
+      "airborne_killing_blow_step": 26588,
+      "free_the_end_step": 26593,
+      "first_persisted_completion_step": 26594,
+      "post_credits_overworld_step": 26597,
+      "final_level": 68,
+      "final_hp": 20,
+      "final_hunger": 20,
+      "archive_sha256": "7dd4c56f12e2ddd67b8fb1b63f32566153862be0ff959f7a36a702db8759f007",
+      "witness_sha256": "74df249ee554fb5cf8f972e74c275dab0ade20d9500d11b99eb48cc33a710742"
+    },
+    "barter_settlement_audit": {
+      "cross_branch_gold_payments": 207,
+      "delayed_settlements_caught": 10,
+      "example_delayed_deduction_step": 23161,
+      "example_delayed_receipt_step": 23164,
+      "piglin_loot_table_pearl_weight": 10,
+      "piglin_loot_table_total_weight": 489,
+      "pearl_quantity_uniform_range": [2, 6]
+    },
+    "audit_disclosures": {
+      "total_save_reloads": 105,
+      "hot_in_memory_switches": 97,
+      "cold_reloads": 8,
+      "sample_hot_switch_ms": 557,
+      "rolling_checkpoint_slots_verified": 10,
+      "rolling_checkpoint_generation": 367,
+      "early_historical_continuity_exceptions": 30,
+      "last_continuity_exception_step": 25025,
+      "privilege_callback_entries_for_review": 1036,
+      "interaction_privilege_entries": 1033
+    }
+  },
+  "nether_7h_bottleneck_window": {
+    "step_range": [17869, 21211],
+    "numbered_steps": 3343,
+    "interrupt_only_missing_receipt_steps": [18662, 19360, 19582],
+    "verified_complete_receipts": 3340,
+    "interrupted_in_flight_among_verified": 184,
+    "sub_0p12_block_translation_steps": 2305,
+    "pure_camera_rotation_steps": 1652,
+    "total_window_seconds": 25200,
+    "active_turn_execution_seconds": 10680,
+    "inter_turn_overhead_seconds": 14520,
+    "pauses_over_30s_count": 107,
+    "pauses_over_30s_seconds": 7860,
+    "weak_model_roundtrip_seconds": 2563,
+    "weak_model_median_seconds": 0.67,
+    "binary_choices_in_window": 1370,
+    "option_b_selections": 1073
+  },
+  "linear_adapter_ablation_pace_npz": {
+    "parameter_count": 24648,
+    "adapter_sha256": "5426cf691de422bd2c3a6d180e1a94463c02b292cdf8bf0773f45c915437dec3",
+    "in_domain_tunnel_6912_9704": {
+      "active_choices": 582,
+      "base_forward_agreement": 318,
+      "adapted_forward_agreement": 519,
+      "selected_forward_agreement": 520,
+      "verified_safe": 561,
+      "walked_meters": 1319.98,
+      "min_after_hp": 19,
+      "physics_y375_nominal_error": 1.6185,
+      "physics_y375_forecast_error": 0.0143
+    },
+    "ood_failures": {
+      "turns_over_5deg": {"n": 36, "base_correct": 16, "adapted_correct": 16},
+      "cliff_descent_11284_11481": {"n": 29, "base_correct": 21, "adapted_correct": 11},
+      "bridge_gap_11285": {"n": 1, "base_correct": 0, "adapted_correct": 0}
+    }
+  },
+  "native_sash_continuous_control": {
+    "world_archive_sha256": "7dd4c56f12e2ddd67b8fb1b63f32566153862be0ff959f7a36a702db8759f007",
+    "fp8_vram_gb": 10.17,
+    "slices_per_batch": 6,
+    "total_verified_runs": 11,
+    "verified_384px_hz_range": [3.91, 4.86],
+    "verified_384px_slices_per_sec_range": [23.45, 29.16],
+    "all_verified_runs": [
+      {"run_id": "026597-1cb8c6fbdab3", "cohort": "resolution_512", "width": 512, "frames": 132, "slices": 792, "seconds": 41.027, "actual_hz": 3.22, "end_to_end_hz": 3.14, "slots_per_sec": 19.30, "median_ms": 271.5, "p95_ms": 335.25, "placed": 0},
+      {"run_id": "026597-cb21b0eab6b1", "cohort": "resolution_384", "width": 384, "frames": 126, "slices": 756, "seconds": 32.235, "actual_hz": 3.91, "end_to_end_hz": 3.80, "slots_per_sec": 23.45, "median_ms": 229.3, "p95_ms": 276.25, "placed": 0},
+      {"run_id": "026597-c39949637807", "cohort": "resolution_320", "width": 320, "frames": 131, "slices": 786, "seconds": 35.661, "actual_hz": 3.67, "end_to_end_hz": 3.57, "slots_per_sec": 22.04, "median_ms": 243.8, "p95_ms": 343.33, "placed": 0},
+      {"run_id": "026597-ea898f66fbb8", "cohort": "diagnostic_384", "width": 384, "frames": 86, "slices": 516, "seconds": 17.695, "actual_hz": 4.86, "end_to_end_hz": 4.57, "slots_per_sec": 29.16, "median_ms": 163.7, "p95_ms": 195.75, "placed": 1},
+      {"run_id": "026597-ae0c7d636959", "cohort": "diagnostic_384", "width": 384, "frames": 77, "slices": 462, "seconds": 16.298, "actual_hz": 4.72, "end_to_end_hz": 4.46, "slots_per_sec": 28.35, "median_ms": 171.0, "p95_ms": 233.69, "placed": 0},
+      {"run_id": "026597-94df375a692f", "cohort": "diagnostic_384", "width": 384, "frames": 146, "slices": 876, "seconds": 34.138, "actual_hz": 4.28, "end_to_end_hz": 4.14, "slots_per_sec": 25.66, "median_ms": 207.3, "p95_ms": 256.76, "placed": 0},
+      {"run_id": "026597-ac16c39c9d11", "cohort": "diagnostic_384", "width": 384, "frames": 98, "slices": 588, "seconds": 22.605, "actual_hz": 4.34, "end_to_end_hz": 4.15, "slots_per_sec": 26.01, "median_ms": 206.8, "p95_ms": 253.70, "placed": 0},
+      {"run_id": "026597-9177fb10b1e5", "cohort": "diagnostic_384", "width": 384, "frames": 86, "slices": 516, "seconds": 18.373, "actual_hz": 4.68, "end_to_end_hz": 4.44, "slots_per_sec": 28.08, "median_ms": 171.2, "p95_ms": 221.11, "placed": 1},
+      {"run_id": "026597-f018fc852116", "cohort": "diagnostic_384", "width": 384, "frames": 86, "slices": 516, "seconds": 18.330, "actual_hz": 4.69, "end_to_end_hz": 4.43, "slots_per_sec": 28.15, "median_ms": 178.9, "p95_ms": 222.00, "placed": 1},
+      {"run_id": "026597-74663b292fff", "cohort": "diagnostic_384", "width": 384, "frames": 86, "slices": 516, "seconds": 17.893, "actual_hz": 4.81, "end_to_end_hz": 4.54, "slots_per_sec": 28.84, "median_ms": 174.8, "p95_ms": 217.39, "placed": 0},
+      {"run_id": "026597-7565f2ad9efb", "cohort": "diagnostic_384", "width": 384, "frames": 150, "slices": 900, "seconds": 33.897, "actual_hz": 4.43, "end_to_end_hz": 4.30, "slots_per_sec": 26.55, "median_ms": 183.7, "p95_ms": 269.12, "placed": 1}
+    ],
+    "sealed_torch_canopy_trials": [
+      {"run_id": "026597-45be93b45836", "width": 384, "frames": 39, "slices": 234, "seconds": 8.203, "actual_hz": 4.75, "end_to_end_hz": 4.03, "slots_per_sec": 28.52, "median_ms": 179.9, "p95_ms": 250.50, "observed_slots": [1, 5, 6], "placed": 1, "goal_met": true},
+      {"run_id": "026597-cd0d5b528da0", "width": 384, "frames": 26, "slices": 156, "seconds": 5.907, "actual_hz": 4.40, "end_to_end_hz": 3.58, "slots_per_sec": 26.41, "median_ms": 194.4, "p95_ms": 340.85, "observed_slots": [1, 6], "placed": 1, "goal_met": true},
+      {"run_id": "026597-4a46dbbee98f", "width": 384, "frames": 150, "slices": 900, "seconds": 32.171, "actual_hz": 4.66, "end_to_end_hz": 4.53, "slots_per_sec": 27.98, "median_ms": 172.3, "p95_ms": 219.02, "observed_slots": [1, 4, 5], "placed": 0, "goal_met": false, "miss_reason": "torch_slot_6_unseen_cycled_1_4_5"}
+    ]
+  },
+  "mmorpg_cross_domain_probe": {
+    "probe_id": "mmorpg-live-1219",
+    "bursts": 4,
+    "steps": 23,
+    "valid_proposals": 22,
+    "delivered_inputs": 21,
+    "verified_visual_changes": 21,
+    "stuck_steps": 0,
+    "deaths": 0,
+    "synchronous_handoff_p50_ms": 2787.0,
+    "synchronous_handoff_p95_ms": 4010.8
+  }
+}

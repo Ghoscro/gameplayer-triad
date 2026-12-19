@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gameplayer-triad"
+version = "1.0.0"
+description = "Strong Planner + Evidentiary Memory Gate + High-Framerate Small Model = Long-Term Memory Gameplayer AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Wenyu.Yang/Micker"}
+]
+keywords = [
+  "game-ai",
+  "embodied-agents",
+  "vision-language-action",
+  "long-term-memory",
+  "dual-system",
+  "evidentiary-memory"
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

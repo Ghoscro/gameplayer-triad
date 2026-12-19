@@ -1,0 +1,49 @@
+{
+  "title": "The Gameplayer Triad: Long-Term Memory Gameplay via Strong Planners, Evidentiary Memory, and High-Framerate Small Models (Bilingual Preprint, Formal Spec, Reference Protocol & 26,597-Step Empirical Telemetry)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-20",
+  "version": "1.0.0",
+  "description": "<p>Bilingual (English/Chinese) systems preprint, formal state-machine specification (<code>SPEC.md</code>), zero-dependency Python 3.10+ reference protocol (<code>src/gameplayer_triad/</code>), 11 normal and adversarial anti-poisoning conformance vectors, and reproducible empirical telemetry establishing that <strong>a Strong Slow-Loop Planner + an Evidentiary Memory Gate + a High-Framerate Small Model suffice to form a long-term memory gameplayer AI</strong>.</p><p>Empirical validation spans: (1) an audited 26,597-step (322,264 SHA-256-verified frames, 32,412 engine events) <em>Mineclonia 0.124.1</em> survival campaign defeating the Ender Dragon and returning alive at Level 68 (with full disclosure of 105 checkpoint reloads and 30 early continuity exceptions); (2) a 7-hour (3,340-step) Nether latency attribution proving hypothetical 0 ms weak-model inference caps speedup at 1.11&times; without spatial and stopping memory; (3) 80 seed-and-frame-paired ablations across <em>MiniWorld</em> (50.0% &rarr; 60.0%, +7 wins / 0 regressions, exact two-sided McNemar <em>p</em> = 0.0156, &minus;3.64% motor inputs and &minus;0.56% total VLM calls including +60 reflection queries) and <em>Crafter</em> (combined 52.5% &rarr; 62.5%, <em>p</em> = 0.0215); and (4) an out-of-distribution negative result on discrete letter heads (<code>pace.npz</code>: +34.5 pp straight tunnel vs. &minus;34.5 pp OOD cliff collapse), motivating continuous SASH key-mouse control (3.91&ndash;4.86 Hz across 384 px probes; 4.40&ndash;4.75 Hz, 2/3 placed in sealed canopy trials). Includes a pre-registered, unexecuted 5-cell (<em>N</em> = 8 paired seeds/cell) commercial MMORPG longitudinal protocol. Not peer reviewed.</p>",
+  "creators": [
+    {
+      "name": "Yang, Wenyu",
+      "affiliation": "Independent Researcher (Wenyu.Yang/Micker)"
+    }
+  ],
+  "keywords": [
+    "gameplaying AI",
+    "vision-language-action models",
+    "long-term episodic memory",
+    "evidentiary memory gate",
+    "dual-system control",
+    "open-world survival",
+    "pre-registered benchmark"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Ghoscro/gameplayer-triad",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://ghoscro.github.io/gameplayer-triad/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.23173966",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25165228",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Author byline: Wenyu.Yang/Micker. Dual-licensed: source code MIT, papers/specs/datasets/figures CC BY 4.0. Preprint, not peer reviewed."
+}

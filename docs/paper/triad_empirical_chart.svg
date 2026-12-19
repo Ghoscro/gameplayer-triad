@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="triadBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#1d70b8"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="560" rx="14" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="20" width="1032" height="64" rx="10" fill="url(#triadBlue)"/>
+  <text x="44" y="47" fill="#ffffff" font-size="19" font-weight="700">The Gameplayer Triad — Empirical Findings Across 26,597 Survival Steps &amp; 80 Paired Ablations</text>
+  <text x="44" y="70" fill="#cbd5e1" font-size="13">Strong Planner (0.01–0.2 Hz)  +  Evidentiary Memory Gate (3-State Delta Witness)  +  High-Framerate 9B Policy (3.91–4.86 Hz / 23.5–29.2 slices/s)</text>
+
+  <!-- Panel A: Paired Memory Reflection Ablation -->
+  <rect x="24" y="102" width="504" height="212" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="42" y="128" fill="#0f172a" font-size="15" font-weight="700">A. Paired Memory Reflection Gain (Exact Seed/Frame Match)</text>
+  <text x="42" y="146" fill="#475569" font-size="11.5">MiniWorld Combined (n=70): 50.0% → 60.0% (+7 / -0, McNemar p = 0.0156, -0.56% net VLM calls)</text>
+
+  <!-- Bars Panel A -->
+  <text x="42" y="180" fill="#334155" font-size="12" font-weight="600">MiniWorld 700–749 (n=50)</text>
+  <rect x="215" y="167" width="115" height="14" rx="3" fill="#94a3b8"/>
+  <text x="336" y="179" fill="#475569" font-size="11">23/50 (46.0%)</text>
+  <rect x="215" y="184" width="140" height="14" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="361" y="196" fill="#0f766e" font-size="11" font-weight="700">28/50 (56.0%)  +5 / -0</text>
+
+  <text x="42" y="226" fill="#334155" font-size="12" font-weight="600">MiniWorld 300–319 (n=20)</text>
+  <rect x="215" y="213" width="150" height="14" rx="3" fill="#94a3b8"/>
+  <text x="371" y="225" fill="#475569" font-size="11">12/20 (60.0%)</text>
+  <rect x="215" y="230" width="175" height="14" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="396" y="242" fill="#0f766e" font-size="11" font-weight="700">14/20 (70.0%)  +2 / -0</text>
+
+  <text x="42" y="272" fill="#334155" font-size="12" font-weight="600">Crafter Workbench (n=10)</text>
+  <rect x="215" y="259" width="175" height="14" rx="3" fill="#94a3b8"/>
+  <text x="396" y="271" fill="#475569" font-size="11">7/10 (70.0%)</text>
+  <rect x="215" y="276" width="200" height="14" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="421" y="288" fill="#0f766e" font-size="11" font-weight="700">8/10 (80.0%)  +2 / -1*</text>
+  <text x="42" y="305" fill="#64748b" font-size="10.5">Gray = Baseline 9B   |   Teal = + 6-Step Evidentiary Reflection (*Seed 34 diagnosed over-exploration)</text>
+
+  <!-- Panel B: 7-Hour Nether Bottleneck & Amdahl Latency Ceiling -->
+  <rect x="552" y="102" width="504" height="212" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="570" y="128" fill="#0f172a" font-size="15" font-weight="700">B. 7-Hour Nether Wall-Clock Attribution (3,340 Verified Steps)</text>
+  <text x="570" y="146" fill="#475569" font-size="11.5">Even 0 ms weak-model inference caps speedup at 1.11× without spatial &amp; stopping memory!</text>
+
+  <!-- Stacked Horizontal Time Bar -->
+  <rect x="570" y="168" width="468" height="34" rx="6" fill="#e2e8f0"/>
+  <rect x="570" y="168" width="48" height="34" rx="6" fill="#0284c7"/>
+  <rect x="618" y="168" width="150" height="34" fill="#38bdf8"/>
+  <rect x="768" y="168" width="270" height="34" rx="6" fill="#f59e0b"/>
+
+  <text x="572" y="220" fill="#0284c7" font-size="11.5" font-weight="700">■ 9B Inference: 42m 43s (10.2%)</text>
+  <text x="772" y="220" fill="#0369a1" font-size="11.5" font-weight="600">■ Env / Sim / Capture: 2h 15m (32.2%)</text>
+  <text x="572" y="240" fill="#b45309" font-size="11.5" font-weight="700">■ Inter-Turn Strategy / Reload / Wandering Overhead: 4h 02m (57.6%)</text>
+
+  <rect x="570" y="253" width="468" height="48" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="582" y="272" fill="#92400e" font-size="11.5" font-weight="700">Key Telemetry Proof: 1,652 / 3,340 turns (49.5%) were pure camera rotation (&lt; 0.12 blocks).</text>
+  <text x="582" y="290" fill="#78350f" font-size="11">Binary Menu Option-B Bias: 1,073 / 1,370 (78.3%) — motivating continuous SASH motor control.</text>
+
+  <!-- Panel C: Linear Adapter (pace.npz) In-Domain vs OOD Collapse -->
+  <rect x="24" y="330" width="504" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="42" y="356" fill="#0f172a" font-size="15" font-weight="700">C. Why Discrete Letter Heads Fail OOD (24,648-Param pace.npz)</text>
+  <text x="42" y="374" fill="#475569" font-size="11.5">Strong straight-tunnel gain (+34.5 pp) collapses on OOD 3D cliff geometry (-34.5 pp)</text>
+
+  <text x="42" y="408" fill="#334155" font-size="12" font-weight="600">1D Straight Tunnel (n=582)</text>
+  <rect x="225" y="395" width="120" height="13" rx="3" fill="#94a3b8"/>
+  <text x="351" y="406" fill="#475569" font-size="11">54.6% (318/582)</text>
+  <rect x="225" y="411" width="196" height="13" rx="3" fill="url(#emeraldGrad)"/>
+  <text x="427" y="422" fill="#0f766e" font-size="11" font-weight="700">89.2% (519/582, +34.5 pp)</text>
+
+  <text x="42" y="452" fill="#334155" font-size="12" font-weight="600">Turns &gt; 5° (n=36)</text>
+  <rect x="225" y="439" width="98" height="13" rx="3" fill="#94a3b8"/>
+  <text x="329" y="450" fill="#475569" font-size="11">44.4% (16/36)</text>
+  <rect x="225" y="455" width="98" height="13" rx="3" fill="#64748b"/>
+  <text x="329" y="466" fill="#475569" font-size="11" font-weight="600">44.4% (0.0 pp gain)</text>
+
+  <text x="42" y="496" fill="#334155" font-size="12" font-weight="600">OOD Cliff Descent (n=29)</text>
+  <rect x="225" y="483" width="159" height="13" rx="3" fill="#94a3b8"/>
+  <text x="390" y="494" fill="#475569" font-size="11">72.4% (21/29)</text>
+  <rect x="225" y="499" width="83" height="13" rx="3" fill="url(#crimsonGrad)"/>
+  <text x="314" y="510" fill="#be123c" font-size="11" font-weight="700">37.9% (11/29, -34.5 pp!)</text>
+  <text x="42" y="529" fill="#64748b" font-size="10.5">Negative result proves discrete A/B/C letter scoring memorizes local corridor priors rather than 3D affordances.</text>
+
+  <!-- Panel D: Multi-Timescale Campaign & Native SASH Throughput -->
+  <rect x="552" y="330" width="504" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="570" y="356" fill="#0f172a" font-size="15" font-weight="700">D. Full Survival Campaign &amp; Native SASH Continuous Control</text>
+  <text x="570" y="374" fill="#475569" font-size="11.5">26,597 survival steps (322,264 SHA-256 frames) + zero-weight-update continuous key-mouse</text>
+
+  <rect x="570" y="390" width="224" height="62" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="584" y="412" fill="#166534" font-size="12" font-weight="700">Ender Dragon Defeated (Step 26,588)</text>
+  <text x="584" y="430" fill="#15803d" font-size="11">Overworld 8,066 · Nether 18,000 · End 514</text>
+  <text x="584" y="445" fill="#15803d" font-size="10.5">Return Lv.68, HP 20/20 (105 reloads disclosed)</text>
+
+  <rect x="812" y="390" width="226" height="62" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="826" y="412" fill="#1e40af" font-size="12" font-weight="700">Evidentiary Anti-Poisoning</text>
+  <text x="826" y="430" fill="#1d4ed8" font-size="11">207 gold barters · 10 delayed catches</text>
+  <text x="826" y="445" fill="#1d4ed8" font-size="10.5">Torch gate: 82.08% → 96.98% luminance</text>
+
+  <rect x="570" y="464" width="468" height="64" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="584" y="484" fill="#0f172a" font-size="12" font-weight="700">Persistent Fast-Loop Throughput (11 Verified Runs + 3 Sealed Canopy Trials, 6 Slices/Batch):</text>
+  <text x="584" y="502" fill="#334155" font-size="11">• Discrete FP8 GPU (384 px, 10.17 GB): 3.91–4.86 Hz probes (sealed: 4.40–4.75 Hz, 26.4–28.5 slices/s)</text>
+  <text x="584" y="519" fill="#334155" font-size="11">• Unified-Memory 8-bit Edge Worker (26,580 steps): median 653.1 ms (cold load ~10.9 s → 0 s resident)</text>
+</svg>

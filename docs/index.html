@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>The Gameplayer Triad · 长程游戏智能体三元架构 — Interactive Reader &amp; Protocol Lab</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #132238 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+      background: rgba(20,184,166,0.14); color: #5eead4; border: 1px solid rgba(20,184,166,0.35);
+    }
+    h1 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.22; margin: 0 0 10px; }
+    .sub { font-size: 17px; color: var(--muted); margin: 0 0 22px; }
+    .equation {
+      background: linear-gradient(90deg, rgba(15,76,129,0.45), rgba(13,148,136,0.32));
+      border: 1px solid rgba(56,189,248,0.4);
+      border-radius: 12px; padding: 18px 22px; margin: 22px 0 28px;
+      font-size: clamp(15px, 2vw, 19px); font-weight: 700; color: #e0f2fe;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 9px; font-weight: 600; font-size: 14px;
+      text-decoration: none; transition: transform .12s ease, opacity .12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #042f2e; }
+    .btn-blue { background: #0284c7; color: #ffffff; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; margin-bottom: 34px; }
+    .stat-card {
+      background: rgba(30,41,59,0.78); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .stat-num { font-size: 27px; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
+    .stat-title { font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    .stat-desc { font-size: 12.5px; color: var(--muted); }
+    .panel {
+      background: rgba(17,24,39,0.88); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 28px;
+    }
+    .panel h2 { margin-top: 0; font-size: 21px; color: #f8fafc; }
+    .chart-box { background: #f8fafc; border-radius: 10px; padding: 8px; overflow-x: auto; }
+    .chart-box img { width: 100%; height: auto; display: block; }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .sim-btn {
+      cursor: pointer; background: var(--card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px;
+      font-size: 13px; font-weight: 600;
+    }
+    .sim-btn.active { border-color: var(--accent); background: rgba(20,184,166,0.18); color: #5eead4; }
+    .sim-stage {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .stage-box { background: var(--card); border-radius: 10px; padding: 15px; border: 1px solid var(--border); }
+    .stage-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .stage-val { font-size: 14.5px; font-weight: 700; margin-top: 6px; }
+    .verdict-ok { color: var(--ok); }
+    .verdict-reject { color: var(--danger); }
+    .verdict-pend { color: var(--warn); }
+    footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 40px; }
+    code { background: rgba(15,23,42,0.8); padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="pill">Preprint v1.0.0 · 2026-12-20</span>
+      <span class="pill">Author: Wenyu.Yang/Micker</span>
+      <span class="pill">Zero-Dependency Python 3.10+ Protocol</span>
+      <span class="pill">MIT / CC BY 4.0</span>
+    </div>
+
+    <h1>The Gameplayer Triad · 长程游戏智能体三元架构</h1>
+    <p class="sub">Long-Term Memory Gameplay via Strong Planners, Evidentiary Memory, and High-Framerate Small Models</p>
+
+    <div class="equation">
+      强慢环规划模型 (Strong Planner) &nbsp;+&nbsp; 证据门控记忆系统 (Evidentiary Memory Gate) &nbsp;+&nbsp; 高帧率弱模型 (4–5 Hz Small VLA) &nbsp;=&nbsp; 具有长期记忆的 Gameplayer AI
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="paper/Gameplayer-Triad-zh.pdf">📥 下载中文论文 PDF</a>
+      <a class="btn btn-blue" href="paper/Gameplayer-Triad-en.pdf">📥 Download English PDF</a>
+      <a class="btn btn-ghost" href="https://github.com/Ghoscro/gameplayer-triad">💻 GitHub Repository &amp; Reference Code</a>
+      <a class="btn btn-ghost" href="paper/Gameplayer-Triad.bib">📚 Cite (BibTeX)</a>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-num">26,597 步</div>
+        <div class="stat-title">跨日生存击败末影龙</div>
+        <div class="stat-desc">322,264 帧 SHA-256 校验画面，32,412 条引擎事件，68 级满血归来（如实披露 105 次读档与 30 手早期异常）。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1.11× 上限</div>
+        <div class="stat-title">7 小时下界耗时铁证</div>
+        <div class="stat-desc">9B 推理仅占 10.17%（42m43s），49.5% 步数原地转视角——哪怕 0ms 推理也救不了缺乏空间记忆的迷路。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">p = 0.0156</div>
+        <div class="stat-title">80 组同种子同首帧配对消融</div>
+        <div class="stat-desc">MiniWorld 70 局 50.0% → 60.0%（+7 赢 / 0 退步，操作减少 3.64%）；全 80 局 52.5% → 62.5%（p = 0.0215）。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4.75 Hz</div>
+        <div class="stat-title">原生连续键鼠 SASH vs 离散负结果</div>
+        <div class="stat-desc">24,648 参数字母头直道 89.2% 却在悬崖暴跌至 37.9%；回归零微调原生连续键鼠达 28.5 切片/秒。</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Four Empirical Suites Overview · 四组核心实证总览</h2>
+      <div class="chart-box">
+        <img src="paper/triad_empirical_chart.svg" alt="The Gameplayer Triad Empirical Summary Chart"/>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🛡️ Interactive Three-State Evidentiary Memory Gate Lab · 三态证据门控在线沙盒</h2>
+      <p style="color:var(--muted);margin-top:0;font-size:14px;">点击下方真实实战场景，对比「普通动作日志记忆」与「三元证据门控记忆 (<code>Proposal ≠ Delivery ≠ WorldDelta</code>)」的裁决差异：</p>
+      <div class="sim-controls" id="simButtons"></div>
+      <div class="sim-stage" id="simStage"></div>
+    </div>
+
+    <footer>
+      <strong>The Gameplayer Triad (`v1.0.0`)</strong> · Originated by <strong>Wenyu.Yang/Micker</strong> · Code licensed under MIT, manuscripts &amp; datasets under CC BY 4.0.<br/>
+      Verify locally in 10 seconds: <code>git clone https://github.com/Ghoscro/gameplayer-triad &amp;&amp; python -m unittest discover -s tests -v &amp;&amp; python experiments/score_runs.py</code>
+    </footer>
+  </div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        name: "1. 末地平砍挥空 (ADV-01 · Step 26,585)",
+        proposal: "9B 输出 MOUSE_LEFT 挥剑攻击末影龙",
+        delivery: "前台送达成功 (delivered=true, 1 slice)",
+        witness: "末影龙浮空，引擎无 entity_damaged 事件",
+        naive: "❌ 误记「已命中末影龙 +1」（记忆自中毒）",
+        triadClass: "verdict-reject",
+        triad: "✅ REJECTED_NO_WORLD_DELTA — 拦截挥空幻觉，直到第 26,588 手起跳劈砍实证命中才入库"
+      },
+      {
+        name: "2. 幽暗柜台交易 (ADV-03 / CV-02 · Step 23,063)",
+        proposal: "9B 输出右键向猪灵递出金锭",
+        delivery: "前台送达成功 (delivered=true)",
+        witness: "中央亮度达标率 82.08% (< 85% 门禁阈值)",
+        naive: "❌ 摸黑丢金锭，看不清回礼掉进坑里还是未出珠",
+        triadClass: "verdict-reject",
+        triad: "✅ REJECTED_DARK_FRAME — 强制先挂第 3 支火把拉升亮度至 96.98%，随后连出 5+5+3 颗珍珠"
+      },
+      {
+        name: "3. 猪灵 6 秒延迟收货 (CV-04 · Steps 23,161→23,164)",
+        proposal: "递交 1 锭金子换取末影珍珠",
+        delivery: "第 23,161 手金锭 -1，当步珍珠 +0",
+        witness: "猪灵端详 3 步后于第 23,164 手掷出回礼",
+        naive: "❌ 第 23,161 手记「0 产出」并连续重复砸金，或第 23,164 手双重记账",
+        triadClass: "verdict-pend",
+        triad: "✅ PENDING_DELAYED_SETTLEMENT → 守台防重付锁，第 23,164 手精确核销唯一 1 条记录"
+      },
+      {
+        name: "4. 死亡读档回滚 (ADV-05 · 105 Reloads)",
+        proposal: "纪元 #4 换得 5 颗珍珠后坠入岩浆读档至纪元 #5",
+        delivery: "存档纪元 save_epoch: 4 → 5",
+        witness: "纪元 #5 背包实际珍珠数归零",
+        naive: "❌ 文本记忆残留纪元 #4 的 5 颗幽灵珍珠，导致合成末影之眼数量算错",
+        triadClass: "verdict-ok",
+        triad: "✅ Save-Epoch 物理隔离 — 切换至纪元 #5 即刻清空回滚分支挂单与失效战利品"
+      },
+      {
+        name: "5. Crafter 种子 34 过度探索 (ADV-06 · Step 45)",
+        proposal: "背包已有 7 块木头 (配方仅需 2 块)，复盘却提议 explore 按 S 走开",
+        delivery: "同帧字节级反事实 SHA-256: dfa395e4...",
+        witness: "满足 MakeWorkbench 全部材料前置条件",
+        naive: "❌ 攥着 7 块木头继续瞎逛到预算耗尽，0 张工作台",
+        triadClass: "verdict-ok",
+        triad: "✅ PRECONDITION_ACTION_OVERRIDE — PreconditionGuard 拦截冗余探索，切换 E → T 造出工作台"
+      }
+    ];
+
+    const btnHost = document.getElementById("simButtons");
+    const stageHost = document.getElementById("simStage");
+
+    function renderScenario(idx) {
+      Array.from(btnHost.children).forEach((b, i) => b.classList.toggle("active", i === idx));
+      const s = SCENARIOS[idx];
+      stageHost.innerHTML = `
+        <div class="stage-box"><div class="stage-label">Stage 1 · ActionProposal</div><div class="stage-val">${s.proposal}</div></div>
+        <div class="stage-box"><div class="stage-label">Stage 2 · DeliveryReceipt</div><div class="stage-val">${s.delivery}</div></div>
+        <div class="stage-box"><div class="stage-label">Stage 3 · WorldDeltaWitness</div><div class="stage-val">${s.witness}</div></div>
+        <div class="stage-box"><div class="stage-label">Naive Action-Log Memory</div><div class="stage-val verdict-reject">${s.naive}</div></div>
+        <div class="stage-box" style="grid-column: span 2;"><div class="stage-label">Gameplayer Triad Evidentiary Gate Verdict</div><div class="stage-val ${s.triadClass}">${s.triad}</div></div>
+      `;
+    }
+
+    SCENARIOS.forEach((s, idx) => {
+      const b = document.createElement("button");
+      b.className = "sim-btn";
+      b.textContent = s.name;
+      b.onclick = () => renderScenario(idx);
+      btnHost.appendChild(b);
+    });
+    renderScenario(0);
+  </script>
+</body>
+</html>

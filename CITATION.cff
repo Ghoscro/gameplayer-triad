@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you reference The Gameplayer Triad or use the reference protocol and empirical telemetry, please cite it as below."
+type: software
+title: "The Gameplayer Triad: Long-Term Memory Gameplay via Strong Planners, Evidentiary Memory, and High-Framerate Small Models"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/Ghoscro/gameplayer-triad"
+url: "https://ghoscro.github.io/gameplayer-triad/"
+authors:
+  - family-names: "Yang"
+    given-names: "Wenyu"
+    alias: "Wenyu.Yang/Micker"
+keywords:
+  - "gameplaying AI"
+  - "vision-language-action"
+  - "long-term episodic memory"
+  - "evidentiary memory gate"
+  - "dual-system control"
+  - "open-world survival"
+license: "MIT"
+abstract: >-
+  Bilingual academic preprint, formal specification (SPEC.md), zero-dependency
+  Python 3.10+ reference protocol, 11 normal and adversarial conformance vectors,
+  and audited empirical telemetry from a 26,597-step (322,264-frame) open-world
+  survival campaign and 80 paired cross-environment memory ablations demonstrating
+  that Strong Slow-Loop Planner + Evidentiary Memory Gate + High-Framerate Small
+  Model suffice to form a long-term memory gameplayer AI.

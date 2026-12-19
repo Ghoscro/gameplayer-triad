@@ -1,0 +1,41 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "gameplayer-triad",
+      "version": "1.0.0",
+      "description": "Zero-dependency Python reference engine for the Gameplayer Triad protocol",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "gameplayer-triad@1.0.0",
+      "dependsOn": []
+    }
+  ],
+  "properties": [
+    {
+      "name": "python.requires",
+      "value": ">=3.10"
+    },
+    {
+      "name": "runtime.third_party_dependencies",
+      "value": "0"
+    },
+    {
+      "name": "source.file_hashes",
+      "value": "[{\"alg\": \"SHA-256\", \"content\": \"8915e0c77650e2a5a189b288e528b763e62a032ae46d6ab4c8affddf66ba54cd\", \"file\": \"pyproject.toml\"}, {\"alg\": \"SHA-256\", \"content\": \"85815b0b52cc87bcc52e337116c75506d388d8b27e24181319f2c77616646ffa\", \"file\": \"src/gameplayer_triad/__init__.py\"}, {\"alg\": \"SHA-256\", \"content\": \"67cc8b908bac9fd0974b40bc771db2396ced1cf59bb1f403d9b70a51fa489e4e\", \"file\": \"src/gameplayer_triad/models.py\"}, {\"alg\": \"SHA-256\", \"content\": \"0d6218ed4756dcf99d7d6710ec8fc2fa10e186b1a25b393875361a46345012cb\", \"file\": \"src/gameplayer_triad/memory_gate.py\"}, {\"alg\": \"SHA-256\", \"content\": \"e0cbc0f8ac914adcd85b568aa67d625117700708590a9474b26cf13d160bc3f7\", \"file\": \"src/gameplayer_triad/precondition.py\"}, {\"alg\": \"SHA-256\", \"content\": \"5daed35bffc8b7ed70b051b5bb421ed29e70a49b4719616cf69b78650b3c442b\", \"file\": \"src/gameplayer_triad/dual_loop.py\"}, {\"alg\": \"SHA-256\", \"content\": \"1b9e922fcfa6e8dc7d31a730d946d27167e349df0a83044a81925fcbb481fd35\", \"file\": \"spec/conformance_vectors.json\"}]"
+    }
+  ]
+}

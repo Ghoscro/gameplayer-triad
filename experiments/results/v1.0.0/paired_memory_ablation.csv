@@ -1,0 +1,4 @@
+cohort_id,environment,task,seed_range,pairs,baseline_run_id,triad_run_id,baseline_successes,triad_successes,baseline_play_inputs,triad_play_inputs,extra_strategy_choices,gained_count,regressed_count,gained_seeds,regressed_seeds
+MW-700-749,MiniWorld,GotoRed,700-749,50,bench-miniworld-20261216-062643-067480,bench-miniworld-20261216-063203-576683,23,28,1427,1390,45,5,0,706;708;713;723;725,none
+MW-300-319,MiniWorld,GotoRed,300-319,20,bench-miniworld-20261216-054829-702128,bench-miniworld-20261216-060739-016625,12,14,521,487,15,2,0,310;316,none
+CR-030-039,Crafter,MakeWorkbench,30-39,10,bench-crafter-20261216-055100-117172,bench-crafter-20261216-060951-610158,7,8,577,577,12,2,1,33;35,34
